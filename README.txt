@@ -19,6 +19,7 @@ QUICK START
 LAYOUT (keep it: both build scripts find their files relative to their own folder)
   pastel-gcpoker-setup\PastelGcPokerSetup.exe  THE INSTALLER (built; ~52 MB, one file, poker embedded, no runtime needed)
   setup-screens\*.png                          what the wizard pages look like
+  .github\workflowsuild.yml                  GitHub Actions: builds the installer; a v* tag publishes a release
   Directory.Build.props                        keeps local build paths out of the binaries
   build-pastel-gcpoker.ps1                     rebuild the exe (needs the .NET 10 SDK and NuGet access)
   pastel-gcpoker\Program.cs                    all of the source

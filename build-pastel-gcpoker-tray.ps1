@@ -8,7 +8,7 @@ Needs the .NET 10 SDK and NuGet access.
 #>
 param([switch]$RebuildPoker)
 $ErrorActionPreference = 'Stop'
-$dotnet = 'C:\Program Files\dotnet\dotnet.exe'
+$dotnet = (Get-Command dotnet).Source
 $proj = Join-Path $PSScriptRoot 'pastel-gcpoker-tray\pastel-gcpoker-tray.csproj'
 $out = Join-Path $PSScriptRoot 'pastel-gcpoker-tray\publish'
 $exe = Join-Path $out 'pastel-gcpoker-tray.exe'

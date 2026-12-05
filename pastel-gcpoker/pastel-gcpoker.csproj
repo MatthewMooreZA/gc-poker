@@ -14,7 +14,7 @@
     <InvariantGlobalization>true</InvariantGlobalization>
     <AssemblyName>pastel-gcpoker</AssemblyName>
     <RootNamespace>PastelGcPoker</RootNamespace>
-    <Version>2.0.0</Version>
+    <Version>1.0.0</Version>
     <SatelliteResourceLanguages>en</SatelliteResourceLanguages>
     <DebugType>embedded</DebugType>
   </PropertyGroup>

@@ -4,7 +4,7 @@ Output: pastel-gcpoker\publish\pastel-gcpoker.exe - runs with no .NET runtime in
 Needs the .NET 10 SDK and NuGet access.
 #>
 $ErrorActionPreference = 'Stop'
-$dotnet = 'C:\Program Files\dotnet\dotnet.exe'
+$dotnet = (Get-Command dotnet).Source
 $proj = Join-Path $PSScriptRoot 'pastel-gcpoker\pastel-gcpoker.csproj'
 $out = Join-Path $PSScriptRoot 'pastel-gcpoker\publish'
 $env:DOTNET_CLI_TELEMETRY_OPTOUT = '1'; $env:DOTNET_NOLOGO = '1'; $env:DOTNET_SKIP_FIRST_TIME_EXPERIENCE = '1'

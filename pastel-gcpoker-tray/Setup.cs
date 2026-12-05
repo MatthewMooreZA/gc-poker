@@ -635,7 +635,7 @@ namespace PastelGcPokerTray
                                                       (pReady, true, "4-ready-remove"), (pProgress, false, "5-progress"), (pFinish, false, "6-finish") })
             {
                 rbRemove.Checked = remove; rbInstall.Checked = !remove;
-                if (p == pProgress) tbLog.Text = "=== install 2.0.0 into C:\\PastelGcPoker\r\nStopped scheduled task 'Pastel GC Poker'\r\nWriting pastel-gcpoker.exe\r\n...";
+                if (p == pProgress) tbLog.Text = $"=== install {Installer.Version} into C:\\PastelGcPoker\r\nStopped scheduled task 'Pastel GC Poker'\r\nWriting pastel-gcpoker.exe\r\n...";
                 if (p == pFinish) { succeeded = true; lblFinish.Text = "Pastel GC Poker is installed and running.\r\n\r\n(example)"; }
                 Show(p);
                 Application.DoEvents();
