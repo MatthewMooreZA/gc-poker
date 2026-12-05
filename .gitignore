@@ -1,0 +1,34 @@
+# build output - attach PastelGcPokerSetup.exe to a GitHub Release instead
+*.exe
+bin/
+obj/
+publish/
+pastel-gcpoker-setup/
+
+# runtime files
+*.log
+*.log.1
+*.status
+*.status.tmp
+
+# Visual Studio / Rider / VS Code
+.vs/
+.idea/
+.vscode/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+# other .NET output
+[Dd]ebug/
+[Rr]elease/
+[Bb]in/
+[Oo]bj/
+artifacts/
+TestResults/
+*.dll
+*.pdb
+*.nupkg
+*.snupkg
+*.binlog
