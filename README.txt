@@ -8,8 +8,8 @@ Microsoft-Windows-DotNETRuntime provider, GCHeapCollect keyword). Tested on 2026
 5,022 invoices in one run, engine memory flat.
 
 QUICK START
-  Get PastelGcPokerSetup.exe (build it with build-pastel-gcpoker-tray.ps1; it is not stored in the
-  repository). Double-click it on the server and on every PC that runs Pastel, and follow the
+  Download PastelGcPokerSetup.exe from the repository's Releases page (or build it with
+  build-pastel-gcpoker-tray.ps1). Double-click it on the server and on every PC that runs Pastel, and follow the
   wizard (it asks for administrator rights). That is all. To change settings or remove it later:
   Apps & Features -> Pastel GC Poker, or the tray icon -> "Change settings or remove...".
   Silent, for rolling out to many PCs:   PastelGcPokerSetup.exe -install -quiet   (exit code 0 = OK)
@@ -19,6 +19,7 @@ QUICK START
 LAYOUT (keep it: both build scripts find their files relative to their own folder)
   pastel-gcpoker-setup\PastelGcPokerSetup.exe  THE INSTALLER (built; ~52 MB, one file, poker embedded, no runtime needed)
   setup-screens\*.png                          what the wizard pages look like
+  Directory.Build.props                        keeps local build paths out of the binaries
   build-pastel-gcpoker.ps1                     rebuild the exe (needs the .NET 10 SDK and NuGet access)
   pastel-gcpoker\Program.cs                    all of the source
   pastel-gcpoker\pastel-gcpoker.csproj         net10.0, win-x64, self-contained single file

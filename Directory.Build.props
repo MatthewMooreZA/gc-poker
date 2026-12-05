@@ -1,0 +1,6 @@
+<Project>
+  <PropertyGroup>
+    <!-- keep the local build folder out of the published binaries -->
+    <PathMap>$(MSBuildThisFileDirectory)=/_/</PathMap>
+  </PropertyGroup>
+</Project>
