@@ -5,6 +5,8 @@ Stops large recurring-invoice runs in Pastel Partner 19 from failing with
 
 ![Setup wizard](setup-screens/1-welcome.png)
 
+**[Download page and user guide](https://matthewmooreza.github.io/gc-poker/)**
+
 ## Install
 
 1. Download `PastelGcPokerSetup.exe` from [Releases](../../releases).
@@ -68,6 +70,7 @@ The installer is written to `pastel-gcpoker-setup\PastelGcPokerSetup.exe`.
 | `pastel-gcpoker\` | The poker |
 | `pastel-gcpoker-tray\` | Tray icon and setup wizard |
 | `setup-screens\` | Wizard screenshots |
+| `docs\` | The download page (GitHub Pages) |
 | `.github\workflows\build.yml` | Builds the installer; pushing a `v*` tag publishes a release |
 
 ## AI use disclosure

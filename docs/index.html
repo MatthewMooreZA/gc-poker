@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pastel GC Poker - fix "insufficient memory" on recurring invoices</title>
+<meta name="description" content="A free tool that stops large Pastel Partner 19 recurring-invoice runs failing with HY001 insufficient memory.">
+<link rel="icon" href="icon.png">
+<style>
+  :root { --bg:#fff; --fg:#1d242b; --muted:#5a6672; --card:#f4f6f8; --line:#dfe4e9; --accent:#1f7a3a; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#15191d; --fg:#e6eaee; --muted:#9aa6b2; --card:#1e2429; --line:#2e363e; --accent:#2f9c50; } }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--fg); font:17px/1.6 "Segoe UI", system-ui, sans-serif; }
+  main { max-width:760px; margin:0 auto; padding:40px 20px 60px; }
+  header { text-align:center; }
+  header img { width:96px; height:96px; }
+  h1 { margin:8px 0; font-size:2.1rem; }
+  h2 { margin-top:2.4em; padding-bottom:.3em; border-bottom:1px solid var(--line); font-size:1.35rem; }
+  .muted { color:var(--muted); }
+  .button { display:inline-block; margin:14px 0 6px; padding:14px 28px; border-radius:8px; background:var(--accent); color:#fff; font-weight:600; text-decoration:none; }
+  a { color:var(--accent); }
+  code { background:var(--card); padding:1px 5px; border-radius:4px; overflow-wrap:anywhere; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:8px; padding:12px 18px; }
+  figure { margin:1.2em 0; text-align:center; }
+  figure img { max-width:100%; height:auto; border-radius:6px; }
+  table { width:100%; border-collapse:collapse; }
+  td, th { text-align:left; vertical-align:top; padding:8px 10px; border-bottom:1px solid var(--line); }
+  .dot { display:inline-block; width:12px; height:12px; margin-right:8px; border-radius:50%; }
+  summary { cursor:pointer; font-weight:600; }
+  details { margin:10px 0; }
+  footer { margin-top:3em; font-size:.9rem; }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <img src="icon.png" alt="">
+    <h1>Pastel GC Poker</h1>
+    <p>Stops large recurring-invoice runs in Pastel Partner 19 failing with<br><code>HY001 insufficient memory for statement processing</code></p>
+    <a class="button" href="https://github.com/MatthewMooreZA/gc-poker/releases/latest/download/PastelGcPokerSetup.exe">Download for Windows</a>
+    <p class="muted">Free and open source &middot; 64-bit Windows &middot; about 52 MB &middot; nothing else to install</p>
+  </header>
+
+  <h2>Is this for you?</h2>
+  <p>Use it if a big run of recurring invoices stops part-way (typically after about 700 contracts) with the error above. Pastel holds on to database memory as it creates invoices. This tool prompts it to let go while it works. It does not change your data or any Pastel files.</p>
+
+  <h2>Install</h2>
+  <p class="card">Install it on the <strong>server</strong> and on <strong>every PC that runs Pastel</strong>. You need administrator rights.</p>
+  <ol>
+    <li>Download <code>PastelGcPokerSetup.exe</code> and run it.</li>
+    <li>If Windows shows <em>"Windows protected your PC"</em>, check that you downloaded the file from this page, then choose <em>More info</em> &rarr; <em>Run anyway</em>. The installer is not code-signed.</li>
+    <li>Click <em>Next</em>, keep the default options, then click <em>Install</em>.</li>
+  </ol>
+  <figure><img src="welcome.png" alt="The setup wizard's welcome page"></figure>
+
+  <h2>Everyday use</h2>
+  <p>There is nothing to do. It starts with Windows, so run your recurring invoices as usual. A bin icon next to the clock shows how it is doing (you may need to click the <strong>^</strong> arrow to see it).</p>
+  <table>
+    <tr><th>Icon</th><th>Meaning</th><th>What to do</th></tr>
+    <tr><td><span class="dot" style="background:#28a046"></span>Green</td><td>Running</td><td>Nothing</td></tr>
+    <tr><td><span class="dot" style="background:#1e6edc"></span>Blue, lid open</td><td>Helping a busy Pastel</td><td>Nothing</td></tr>
+    <tr><td><span class="dot" style="background:#eb9600"></span>Amber</td><td>A problem, or no recent update</td><td>Right-click &rarr; <em>Show details</em>. If it stays amber, choose <em>Restart poker</em></td></tr>
+    <tr><td><span class="dot" style="background:#d22828"></span>Red</td><td>Stopped</td><td>Right-click &rarr; <em>Start poker</em> before running invoices</td></tr>
+  </table>
+  <p>Starting, stopping and restarting need an administrator.</p>
+
+  <h2>Questions</h2>
+  <details><summary>How do I change settings or remove it?</summary><p>Open <em>Apps &amp; Features</em> and choose <em>Pastel GC Poker</em>, or right-click the bin icon and choose <em>Change settings or remove...</em></p></details>
+  <details><summary>Do I need to close Pastel to install it?</summary><p>No. Pastel can stay open.</p></details>
+  <details><summary>I still get the error.</summary><p>Check that the icon is green or blue on the PC running Pastel, and that the tool is also installed on the server. Then right-click the icon and choose <em>Open log</em>. You can <a href="https://github.com/MatthewMooreZA/gc-poker/issues">report a problem</a>; remove any private information from the log first.</p></details>
+  <details><summary>Can I install it on many PCs at once?</summary><p>Yes. Run <code>PastelGcPokerSetup.exe -install -quiet</code> as an administrator. Exit code 0 means success.</p></details>
+  <details><summary>How do I check the download?</summary><p>Run <code>Get-FileHash PastelGcPokerSetup.exe</code> in PowerShell and compare the result with the SHA256 on the <a href="https://github.com/MatthewMooreZA/gc-poker/releases/latest">latest release</a>.</p></details>
+
+  <footer class="muted">
+    <p><a href="https://github.com/MatthewMooreZA/gc-poker">Source code</a> &middot; <a href="https://github.com/MatthewMooreZA/gc-poker/blob/main/LICENSE">MIT license</a>, provided without warranty.</p>
+    <p>This is an independent tool, not affiliated with or endorsed by Pastel or Sage. AI tools (Anthropic's Claude) were used in developing this project.</p>
+  </footer>
+</main>
+</body>
+</html>
