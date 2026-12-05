@@ -48,3 +48,7 @@ WHAT SETUP INSTALLS
   limit) in C:\PastelGcPoker; its log is C:\PastelGcPoker\pastel-gcpoker.log (rotates at 10 MB).
   -mode auto works with or without a local PSQL engine (setup detects w3dbsmgr / ntdbsmgr).
   The tray icon for every user (HKLM Run key "Pastel GC Poker tray"), and an Apps & Features entry.
+
+AI USE DISCLOSURE
+  AI tools (Anthropic's Claude) were used in developing this project and preparing it for publication.
+  Test it in your own environment before relying on it. It is provided without warranty (see LICENSE).
