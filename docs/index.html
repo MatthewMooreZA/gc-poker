@@ -45,7 +45,7 @@
   <p>Use it if a big run of recurring invoices stops part-way (typically after about 700 contracts) with the error above. Pastel holds on to database memory as it creates invoices. This tool prompts it to let go while it works. It does not change your data or any Pastel files.</p>
 
   <h2>Install</h2>
-  <p class="card">Install it on the <strong>server</strong> and on <strong>every PC that runs Pastel</strong>. You need administrator rights.</p>
+  <p class="card">Install it on <strong>every PC that runs Pastel</strong>. You don't need it on a server that only holds the database; install it there only if people also run Pastel on the server (for example over Remote Desktop). You need administrator rights.</p>
   <ol>
     <li>Download <code>PastelGcPokerSetup.exe</code> and run it.</li>
     <li>If Windows shows <em>"Windows protected your PC"</em>, check that you downloaded the file from this page, then choose <em>More info</em> &rarr; <em>Run anyway</em>. The installer is not code-signed.</li>
@@ -67,7 +67,7 @@
   <h2>Questions</h2>
   <details><summary>How do I change settings or remove it?</summary><p>Open <em>Apps &amp; Features</em> and choose <em>Pastel GC Poker</em>, or right-click the bin icon and choose <em>Change settings or remove...</em></p></details>
   <details><summary>Do I need to close Pastel to install it?</summary><p>No. Pastel can stay open.</p></details>
-  <details><summary>I still get the error.</summary><p>Check that the icon is green or blue on the PC running Pastel, and that the tool is also installed on the server. Then right-click the icon and choose <em>Open log</em>. You can <a href="https://github.com/MatthewMooreZA/gc-poker/issues">report a problem</a>; remove any private information from the log first.</p></details>
+  <details><summary>I still get the error.</summary><p>Check that the icon is green or blue on the PC running Pastel. Then right-click the icon and choose <em>Open log</em>. You can <a href="https://github.com/MatthewMooreZA/gc-poker/issues">report a problem</a>; remove any private information from the log first.</p></details>
   <details><summary>Can I install it on many PCs at once?</summary><p>Yes. Run <code>PastelGcPokerSetup.exe -install -quiet</code> as an administrator. Exit code 0 means success.</p></details>
   <details><summary>How do I check the download?</summary><p>Run <code>Get-FileHash PastelGcPokerSetup.exe</code> in PowerShell and compare the result with the SHA256 on the <a href="https://github.com/MatthewMooreZA/gc-poker/releases/latest">latest release</a>.</p></details>
 

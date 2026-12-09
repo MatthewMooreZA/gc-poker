@@ -10,7 +10,8 @@ Stops large recurring-invoice runs in Pastel Partner 19 from failing with
 ## Install
 
 1. Download `PastelGcPokerSetup.exe` from [Releases](../../releases).
-2. Run it on the server **and** on every PC that runs Pastel. It needs administrator rights.
+2. Run it on every PC that runs Pastel. A server that only hosts the database doesn't need it; install it
+   there only if people also run Pastel on the server (for example over Remote Desktop). It needs administrator rights.
 3. Follow the wizard.
 
 No .NET runtime is needed. To change settings or remove it, use **Apps & Features → Pastel GC Poker**, or
