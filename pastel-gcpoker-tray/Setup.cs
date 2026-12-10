@@ -410,11 +410,7 @@ namespace PastelGcPokerTray
                 Bounds = new Rectangle(0, 0, 570, 170),
                 Text = "Pastel GC Poker stops large recurring-invoice runs from failing with \"insufficient memory for " +
                        "statement processing\".\r\n\r\n" +
-                       "Pastel never releases the database statements it uses while it creates invoices, so a big run " +
-                       "fills up the database server's memory after about 700 contracts. Pastel GC Poker prompts Pastel to " +
-                       "clean up once a second while it is busy. It does not change any data or any Pastel files.\r\n\r\n" +
-                       "Install it on every PC that runs Pastel (a server that only holds the database doesn't need it). " +
-                       "It also adds a tray icon that shows whether it is running.",
+                       "It does not change any data or any Pastel files. It adds a tray icon that shows whether it is running.",
             };
             rbInstall = new RadioButton { Text = "&Update / repair (keeps the current settings)", Bounds = new Rectangle(4, 206, 520, 24), Checked = true };
             rbRemove = new RadioButton { Text = "&Remove Pastel GC Poker from this computer", Bounds = new Rectangle(4, 232, 520, 24) };
